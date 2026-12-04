@@ -1,4 +1,3 @@
-import sys
 import random
 import pygame
 import settings as stn
@@ -10,8 +9,11 @@ from enemy import (
 from boss import BaseBoss, MiniBossOne, MiniBossTwo, FinalBoss
 from background import Starfield
 
-import os
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
+import sys, os
+if getattr(sys, "frozen", False):         
+    os.chdir(sys._MEIPASS)                 
+else:                                      
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 
 def load_scaled(path, scale):
